@@ -1,0 +1,31 @@
+<h1>Employees</h1>
+
+<%= link_to 'New Employee', new_employee_path, class: 'btn' %>
+
+<table class="employee-table">
+  <tr>
+    <th>Name</th>
+    <th>Address</th>
+    <th>Email</th>
+    <th>Salary</th>
+    <th>Actions</th>
+  </tr>
+
+  <% @employees.each do |employee| %>
+    <tr>
+      <td><%= employee.name %></td>
+      <td><%= employee.address %></td>
+      <td><%= employee.email %></td>
+      <td><%= employee.salary %></td>
+      <td class="employee-actions">
+        <%= link_to 'Show', employee_path(employee), class: 'btn' %>
+        <%= link_to 'Edit', edit_employee_path(employee), class: 'btn' %>
+        <%= link_to 'Delete', employee_path(employee), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn' %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<div class="center-content">
+  <%= link_to 'Back to Dashboard', admin_dashboard_path, class: 'btn' %>
+</div>

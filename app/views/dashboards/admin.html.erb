@@ -1,0 +1,57 @@
+<div class="container">
+  <h1>Admin Dashboard</h1>
+
+  <p class="welcome-message">Welcome, Admin!</p>
+
+  <div class="dashboard-metrics">
+    <div class="metric-box">
+      <h3>Total Employees</h3>
+      <p><%= @total_employees %></p>
+    </div>
+
+    <div class="metric-box">
+      <h3>Total Payslips</h3>
+      <p><%= @total_payslips %></p>
+    </div>
+
+    <div class="metric-box">
+      <h3>Employees Without Payslips</h3>
+      <p><%= @employees_without_payslips %></p>
+    </div>
+  </div>
+
+  <h2>Recent Payslips</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Employee</th>
+        <th>Month</th>
+        <th>Year</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if @recent_payslips.present? %>
+        <% @recent_payslips.each do |payslip| %>
+          <tr>
+            <td><%= payslip.employee.name %></td>
+            <td><%= payslip.month.capitalize %></td>
+            <td><%= payslip.year %></td>
+            <td><%= number_to_currency(payslip.amount) %></td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="4" class="no-data">No recent payslips found.</td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <div class="navbar">
+    <a href="<%= employees_path %>">Employees</a>
+    <a href="<%= payslips_path %>">Payslips</a>
+    <a href="<%= new_payslip_path %>">New Payslip</a>
+    <%= link_to "Logout", logout_path, method: :delete, data: { confirm: "Are you sure you want to logout?" } %>
+  </div>
+</div>

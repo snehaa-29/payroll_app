@@ -1,0 +1,25 @@
+<div class="employee-details">
+  <h1><%= @employee.name %></h1>
+
+  <p><strong>Address:</strong> <%= @employee.address %></p>
+  <p><strong>Email:</strong> <%= @employee.email %></p>
+  <p><strong>Salary:</strong> <%= @employee.salary %></p>
+
+  <div class="employee-actions">
+    <%= link_to 'Edit', edit_employee_path(@employee), class: 'btn' %>
+    <% if current_user&.admin? %>
+      <%= link_to 'Back', employees_path, class: 'btn' %>
+    <% else %>
+      <%= link_to 'Back', employee_dashboard_path, class: 'btn' %>
+    <% end %>
+  </div>
+
+  <% if @employee.payslips.any? %>
+    <h2>Payslips</h2>
+    <% @employee.payslips.each do |payslip| %>
+      <p><%= link_to 'Download PDF', download_pdf_payslip_path(payslip, format: :pdf), target: '_blank', class: 'btn' %></p>
+    <% end %>
+  <% else %>
+    <p class="no-data">No payslips available for this employee.</p>
+  <% end %>
+</div>

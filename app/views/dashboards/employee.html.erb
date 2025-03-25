@@ -1,0 +1,56 @@
+<div class="container">
+
+  <h1>Employee Dashboard</h1>
+  <p class="welcome-message">Welcome, <%= @employee.name %>!</p>
+
+  <div class="navbar">
+    <a href="<%= employee_path(@employee) %>">View Profile</a>
+    <a href="<%= employee_payslips_path(@employee) %>">My Payslips</a>
+    <a href="<%= change_password_employee_path(@employee) %>">Change Password</a>
+    <%= link_to "Logout", logout_path, method: :delete, data: { confirm: "Are you sure you want to logout?" } %>
+  </div>
+
+  <div class="dashboard-metrics">
+    <div class="metric-box">
+      <h3>Total Payslips</h3>
+      <p><%= @employee.payslips.count %></p>
+    </div>
+    <div class="metric-box">
+      <h3>Last Payslip Date</h3>
+      <p><%= @employee.payslips.order(pay_date: :desc).first&.pay_date&.strftime("%B %d, %Y") || "No payslips yet" %></p>
+    </div>
+    <div class="metric-box">
+      <h3>Salary</h3>
+      <p>₹<%= @employee.salary %></p>
+    </div>
+  </div>
+
+  <h2>Recent Payslips</h2>
+  <% if @employee.payslips.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Download</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @employee.payslips.last(5).each do |payslip| %>
+          <tr>
+            <td><%= payslip.created_at.strftime("%B %d, %Y") %></td>
+            <td>₹<%= payslip.amount %></td>
+            <td>
+              <a href="<%= payslip_path(payslip, format: :pdf) %>" target="_blank" rel="noopener noreferrer" class="btn">
+                Download PDF
+              </a>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="no-data">No payslips available</p>
+  <% end %>
+
+</div>

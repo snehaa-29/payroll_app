@@ -1,0 +1,14 @@
+<div class="container">
+  <h1>Payslip</h1>
+  <div class="employee-details">
+    <p><strong>Employee Name:</strong> <%= @employee.name %></p>
+    <p><strong>Address:</strong> <%= @employee.address %></p>
+    <p><strong>Email:</strong> <%= @employee.email %></p>
+    <p><strong>Amount:</strong> <%= @payslip.amount %></p>
+    <p><strong>Pay Date:</strong> <%= @payslip.pay_date.strftime('%d-%m-%Y') %></p>
+  </div>
+
+  <div class="center-content">
+    <%= link_to 'Back', payslips_path, class: 'btn btn-secondary' %>
+  </div>
+</div>

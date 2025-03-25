@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payslip for <%= @employee.name %></title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    .header { text-align: center; font-size: 24px; margin-bottom: 20px; }
+    .details { border: 1px solid #ddd;
+     padding: 10px; }
+  </style>
+</head>
+<body>
+  <div class="header">Payslip - <%= @employee.name %></div>
+
+  <div class="details">
+    <p><strong>Employee Name:</strong> <%= @employee.name %></p>
+    <p><strong>Address:</strong> <%= @employee.address %></p>
+    <p><strong>Email:</strong> <%= @employee.email %></p>
+    <p><strong>Salary:</strong> <%= @employee.salary %></p>
+    <p><strong>Pay Date:</strong> <%= @payslip.pay_date %></p>
+  </div>
+</body>
+</html>

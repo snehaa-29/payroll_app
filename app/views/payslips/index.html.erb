@@ -1,0 +1,43 @@
+<h1>Payslips</h1>
+
+<table class="employee-table">
+  <thead>
+    <tr>
+      <th>Employee ID</th>
+      <th>Month</th>
+      <th>Year</th>
+      <th>Amount</th>
+      <th>Pay Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @payslips.each do |payslip| %>
+      <tr>
+        <td><%= payslip.employee_id %></td>
+        <td><%= payslip.month %></td>
+        <td><%= payslip.year %></td>
+        <td><%= payslip.amount %></td>
+        <td><%= payslip.pay_date %></td>
+        <td>
+          <%= link_to 'Show', payslip_path(payslip), class: 'btn btn-primary' %>
+          <%= link_to 'Edit', edit_payslip_path(payslip), class: 'btn btn-warning' %>
+          <%= link_to 'Delete', payslip_path(payslip), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<div class="center-content">
+  <%= link_to 'New Payslip', new_payslip_path, class: 'btn btn-success' %>
+</div>
+
+<div class="center-content">
+  <% if current_user&.admin? %>
+    <%= link_to 'Back', admin_dashboard_path, class: 'btn btn-secondary' %>
+  <% else %>
+    <%= link_to 'Back', employee_dashboard_path, class: 'btn btn-secondary' %>
+  <% end %>
+</div>

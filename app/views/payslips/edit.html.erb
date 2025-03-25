@@ -1,0 +1,36 @@
+<h1>Edit Payslip</h1>
+
+<div class="container">
+  <%= form_with(model: @payslip, local: true) do |form| %>
+    <p>
+      <%= form.label :employee_id %>
+      <%= form.number_field :employee_id %>
+    </p>
+
+    <p>
+      <%= form.label :month %>
+      <%= form.text_field :month %>
+    </p>
+
+    <p>
+      <%= form.label :year %>
+      <%= form.number_field :year %>
+    </p>
+
+    <p>
+      <%= form.label :amount %>
+      <%= form.number_field :amount %>
+    </p>
+
+    <p>
+      <%= form.label :pay_date %>
+      <%= form.date_field :pay_date %>
+    </p>
+
+    <p>
+      <%= form.submit 'Update Payslip', class: 'btn' %>
+    </p>
+  <% end %>
+
+  <%= link_to 'Back', payslips_path, class: 'btn btn-secondary' %>
+</div>

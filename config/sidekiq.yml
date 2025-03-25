@@ -1,0 +1,10 @@
+:concurrency: 5
+:queues:
+  - default
+  - mailers
+
+:scheduler:
+  :schedule:
+    monthly_payslip_mailer:
+      cron: '0 0 1 * *' 
+      class: 'MonthlyPayslipMailerJob'
