@@ -65,6 +65,6 @@ end
 gem 'wicked_pdf'
 gem 'wkhtmltopdf-binary'
 gem 'dotenv-rails'
-gem "sidekiq", "7.2.0"
+gem "sidekiq", "7.3.9"
 
 gem "sidekiq-scheduler", "~> 5.0"
